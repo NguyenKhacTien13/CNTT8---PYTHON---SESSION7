@@ -1,0 +1,88 @@
+# Phân Tích Lỗi Chuẩn Hóa Thông Tin Học Viên
+
+## 1. Nguyên nhân lỗi
+
+Trong Python, kiểu dữ liệu chuỗi (`str`) có tính bất biến (immutable).
+
+Điều này có nghĩa là khi sử dụng các phương thức xử lý chuỗi như:
+
+* `.strip()`
+* `.title()`
+* `.upper()`
+* `.lower()`
+
+thì chuỗi gốc sẽ không bị thay đổi trực tiếp.
+
+Các phương thức này chỉ trả về một chuỗi mới sau khi xử lý.
+
+---
+
+## 2. Vì sao `student_name.strip()` không thay đổi biến `student_name`?
+
+Trong đoạn code cũ:
+
+```python id="1gf0h2"
+student_name.strip()
+```
+
+Phương thức `.strip()` đã tạo ra chuỗi mới nhưng lập trình viên không lưu kết quả lại vào biến.
+
+Vì vậy giá trị của `student_name` vẫn giữ nguyên.
+
+---
+
+## 3. Vì sao `student_name.title()` không tạo ra `"Nguyen Van A"`?
+
+Đoạn code:
+
+```python id="f1u6wb"
+student_name.title()
+```
+
+chỉ tạo ra chuỗi mới với chữ cái đầu được viết hoa.
+
+Nhưng vì không gán lại:
+
+```python id="3y31qf"
+student_name = student_name.title()
+```
+
+nên biến `student_name` không thay đổi.
+
+---
+
+## 4. Vì sao `student_code.upper()` không chuyển thành chữ hoa?
+
+Phương thức `.upper()` cũng trả về chuỗi mới.
+
+Trong chương trình cũ:
+
+```python id="h6xvcz"
+student_code.upper()
+```
+
+kết quả không được lưu lại nên `student_code` vẫn giữ nguyên giá trị ban đầu.
+
+---
+
+## 5. Vì sao `email.lower()` không chuyển email thành chữ thường?
+
+Tương tự các phương thức trên, `.lower()` không thay đổi trực tiếp chuỗi gốc.
+
+Do không gán lại kết quả nên email vẫn còn chữ hoa.
+
+---
+
+## 6. Muốn các phương thức xử lý chuỗi có hiệu lực cần làm gì?
+
+Cần gán kết quả sau khi xử lý trở lại cho biến.
+
+Ví dụ:
+
+```python id="db6a4k"
+student_name = student_name.strip().title()
+student_code = student_code.strip().upper()
+email = email.strip().lower()
+```
+
+---

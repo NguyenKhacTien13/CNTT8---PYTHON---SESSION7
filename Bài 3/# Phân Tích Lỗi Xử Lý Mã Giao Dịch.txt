@@ -1,0 +1,140 @@
+# Phân Tích Lỗi Xử Lý Mã Giao Dịch Học Phí
+
+## 1. Vì sao `transaction.strip()` không làm thay đổi trực tiếp chuỗi ban đầu?
+
+Trong Python, kiểu dữ liệu chuỗi (`str`) là immutable (bất biến).
+
+Các phương thức như `.strip()`, `.title()`, `.upper()` không thay đổi trực tiếp chuỗi gốc mà trả về một chuỗi mới.
+
+Ví dụ:
+
+```python id="ihbq6l"
+text = "  hello  "
+text.strip()
+
+print(text)
+```
+
+Kết quả:
+
+```python id="m1n8fb"
+"  hello  "
+```
+
+Chuỗi ban đầu vẫn giữ nguyên vì kết quả không được gán lại.
+
+---
+
+## 2. Chuỗi giao dịch thực tế được phân tách bằng ký tự nào?
+
+Chuỗi giao dịch được phân tách bằng ký tự:
+
+```python id="9f4w0k"
+|
+```
+
+Ví dụ:
+
+```python id="n9pk7s"
+transaction = "  nguyEN vAn a | PYTHON-01 | 15000000 | paid  "
+```
+
+Các phần dữ liệu được ngăn cách bởi dấu `|`.
+
+---
+
+## 3. Vì sao `transaction.split("-")` là sai?
+
+Dấu `-` chỉ xuất hiện bên trong mã khóa học:
+
+```python id="l8w98n"
+PYTHON-01
+```
+
+Nếu dùng:
+
+```python id="h2k7wx"
+transaction.split("-")
+```
+
+thì dữ liệu sẽ bị tách sai vị trí.
+
+---
+
+## 4. Sau khi tách sai delimiter, dữ liệu trong `parts` bị lệch như thế nào?
+
+Ví dụ:
+
+```python id="f1z7gh"
+parts = transaction.split("-")
+print(parts)
+```
+
+Kết quả:
+
+```python id="58h2eo"
+[
+    "  nguyEN vAn a | PYTHON",
+    "01 | 15000000 | paid  "
+]
+```
+
+Dữ liệu không còn đúng cấu trúc:
+
+* Tên học viên bị dính với mã khóa học
+* Mã khóa học bị tách thành 2 phần
+* Không thể lấy đúng số tiền và trạng thái
+
+---
+
+## 5. Vì sao cần `.strip()` lại từng phần sau khi `split()`?
+
+Sau khi dùng `.split("|")`, mỗi phần vẫn còn khoảng trắng dư.
+
+Ví dụ:
+
+```python id="wbvtr6"
+parts = transaction.split("|")
+print(parts)
+```
+
+Kết quả:
+
+```python id="v56j8s"
+[
+    "  nguyEN vAn a ",
+    " PYTHON-01 ",
+    " 15000000 ",
+    " paid  "
+]
+```
+
+Do đó cần `.strip()` cho từng phần để dữ liệu sạch và đúng định dạng.
+
+---
+
+## 6. Vì sao cần chuyển `amount` từ chuỗi sang số trước khi định dạng tiền?
+
+Sau khi tách chuỗi, `amount` có kiểu dữ liệu `str`.
+
+Muốn định dạng số tiền có dấu phẩy:
+
+```python id="dj6s1g"
+15,000,000
+```
+
+thì cần chuyển sang kiểu số nguyên bằng `int()`.
+
+Ví dụ:
+
+```python id="qv8wra"
+amount = int(amount)
+```
+
+Sau đó mới định dạng:
+
+```python id="d2s7cm"
+f"{amount:,}"
+```
+
+---

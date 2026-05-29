@@ -1,0 +1,113 @@
+# Phân Tích & Thiết Kế Giải Pháp
+
+## 1. Input / Output
+
+### Input
+
+```python id="fc9ru4"
+raw_data = " eMP-001; nguyen van a ;0987654321;sale | Emp-002; Tran Thi B; 0912-345-678 ; mkt | EMP-003 ; le van C ; 0988abc123 ; IT "
+```
+
+Người dùng nhập:
+
+* Lựa chọn menu
+* Mã nhân viên cần tìm
+
+---
+
+## Output
+
+### Chức năng 1
+
+Hiển thị chuỗi dữ liệu gốc.
+
+### Chức năng 2
+
+Hiển thị bảng nhân sự đã chuẩn hóa:
+
+* ID viết hoa
+* Họ tên chuẩn hóa Title Case
+* Phòng ban viết hoa
+* Số điện thoại:
+
+  * Hợp lệ → che 6 số đầu
+  * Không hợp lệ → Invalid Format
+
+### Chức năng 3
+
+Tìm kiếm nhân viên theo mã ID:
+
+* Nếu tìm thấy → hiển thị thông tin
+* Không tìm thấy → thông báo lỗi
+
+### Chức năng 4
+
+Thoát chương trình.
+
+---
+
+# Giải Pháp
+
+## Bước 1
+
+Dùng `.split("|")` để tách từng nhân viên.
+
+## Bước 2
+
+Dùng `.split(";")` để tách từng trường dữ liệu.
+
+## Bước 3
+
+Chuẩn hóa dữ liệu:
+
+* `.upper()`
+* `.title()`
+* `.strip()`
+* `.replace("-", "")`
+
+## Bước 4
+
+Kiểm tra số điện thoại:
+
+* Nếu `.isdigit()` → hợp lệ
+* Ngược lại → Invalid Format
+
+## Bước 5
+
+Dùng vòng lặp `while True` để xây menu liên tục.
+
+---
+
+# Pseudocode
+
+```text
+Bắt đầu chương trình
+
+Lặp vô hạn:
+    Hiển thị menu
+    Nhập lựa chọn
+
+    Nếu chọn 1:
+        In dữ liệu gốc
+
+    Nếu chọn 2:
+        Tách dữ liệu nhân viên
+        Chuẩn hóa dữ liệu
+        Kiểm tra số điện thoại
+        In báo cáo
+
+    Nếu chọn 3:
+        Nhập mã cần tìm
+        Chuẩn hóa mã tìm kiếm
+        Duyệt danh sách nhân viên
+        Nếu tìm thấy:
+            In thông tin
+        Ngược lại:
+            Báo không tìm thấy
+
+    Nếu chọn 4:
+        Thoát chương trình
+
+    Ngược lại:
+        Báo lỗi lựa chọn
+```
